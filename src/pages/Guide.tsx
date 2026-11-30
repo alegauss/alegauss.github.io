@@ -30,10 +30,10 @@ function Runs({ runs }: Readonly<{ runs: Inline[] }>) {
   )
 }
 
-function Code({ code, label }: Readonly<{ code: string; label: string }>) {
+function Code({ code, label, wrap }: Readonly<{ code: string; label: string; wrap?: boolean }>) {
   return (
     <div className="hub-code">
-      <pre>{code}</pre>
+      <pre className={wrap ? "hub-wrap" : undefined}>{code}</pre>
       <Island name="copy" props={{ text: code, label }} />
     </div>
   )
@@ -73,7 +73,7 @@ function Block({ block }: Readonly<{ block: GuideBlock }>) {
       return (
         <figure className="m-0 flex flex-col gap-2" data-guide-prompt>
           <figcaption className="text-xs font-bold tracking-[0.08em] text-muted-foreground uppercase">Type to the agent</figcaption>
-          <Code code={block.text} label="Copy the prompt" />
+          <Code code={block.text} label="Copy the prompt" wrap />
         </figure>
       )
     case "note":

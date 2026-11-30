@@ -162,6 +162,11 @@
     white-space: pre;
     font: inherit;
   }
+  /* a prompt is prose typed to the agent, so it wraps where a command scrolls */
+  .hub-code pre.hub-wrap {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
 
   .hub-shot {
     aspect-ratio: 1200 / 630;

@@ -37,15 +37,6 @@ that search runs on Viglet Turing.
 
 ## Block F — A starting guide that connects every project
 
-### §AG38 Getting started guide
-
-Written for a developer with nothing installed: winget installs, Claude Code and its VS
-Code extension, Docker through FreeHarbor, git identity and a new repository, the hub's
-plugin marketplace with roadkeep, a first roadmap, permission settings that stop a
-prompt per file, commits through commitclerk, the first task, a run of tasks, and
-parallel sessions in VS Code tabs, worktrees and windows. Every command can be copied,
-and every claim about Claude Code was checked against its documentation on 2026-11-30.
-
 ### §AG39 Project map
 
 The map is data: one stage per step of the workflow, each naming the catalogue projects
