@@ -27,6 +27,7 @@ const fixture = {
         { kind: "note", tone: "warning", runs: ["Mind the ", { code: "a|b" }, " pipe."] },
         { kind: "table", head: ["Tool", "Job"], rows: [[{ product: "winwright" }, "Drives a|b"]] },
         { kind: "products", items: [{ id: "roadkeep", role: "Keeps the backlog." }, { id: "freeharbor", role: "Runs containers." }] },
+        { kind: "stages", stages: [{ title: "Plan", text: "Decide the work.", items: [{ id: "roadkeep", role: "Files it." }] }, { title: "Observe", text: "Watch the cost.", items: [{ id: "claude-tray", role: "Shows usage." }] }] },
       ],
     },
   ],
@@ -38,7 +39,7 @@ test("AG37: a guide is served under /guides/<slug>/", () => {
 })
 
 test("AG37: every product a guide names is listed once, cards and inline alike", () => {
-  assert.deepEqual(guideProducts(fixture), ["roadkeep", "commitclerk", "winwright", "freeharbor"])
+  assert.deepEqual(guideProducts(fixture), ["roadkeep", "commitclerk", "winwright", "freeharbor", "claude-tray"])
 })
 
 test("AG37: the Markdown twin renders every block from the same data", () => {
@@ -53,4 +54,9 @@ test("AG37: the Markdown twin renders every block from the same data", () => {
   assert.ok(md.includes("> **Warning:** Mind the `a|b` pipe."))
   assert.ok(md.includes("| Tool | Job |\n| --- | --- |\n| [winwright](https://alegauss.com/products/winwright/) | Drives a\\|b |"))
   assert.ok(md.includes("- [FreeHarbor](https://alegauss.com/products/freeharbor/): Runs containers."))
+})
+
+test("AG39: a stages map renders each stage in order with the products that serve it", () => {
+  const md = guideMarkdown(fixture)
+  assert.ok(md.includes("### 1. Plan\n\nDecide the work.\n\n- [roadkeep](https://alegauss.com/products/roadkeep/): Files it.\n\n### 2. Observe"))
 })

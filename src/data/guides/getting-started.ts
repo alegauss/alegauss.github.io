@@ -36,6 +36,71 @@ export const GETTING_STARTED: Guide = {
       ],
     },
     {
+      id: "project-map",
+      title: "How the projects fit together",
+      blocks: [
+        {
+          kind: "paragraph",
+          runs: [
+            "Each project does one job in the same loop: plan the work, build it, test it, commit it, and watch what it cost. They are separate programs that do not call each other; the loop is how they are used together. This guide sets up the three marked “every project”, plus FreeHarbor for projects with containers; the rest join when a project needs them.",
+          ],
+        },
+        {
+          kind: "stages",
+          stages: [
+            {
+              title: "Plan",
+              text: "Decide what gets built and keep the backlog in a shape an agent can read without reading all of it.",
+              items: [
+                { id: "roadkeep", role: "Every project: files, orders and closes the work as checked roadmap lines." },
+                { id: "claude-code-first", role: "The rules for a project where the agent writes the code and a person decides what gets built." },
+              ],
+            },
+            {
+              title: "Build",
+              text: "The agent changes the code. These give it what a project needs beyond the editor.",
+              items: [
+                { id: "freeharbor", role: "Runs the containers a project's services need, and answers the agent's questions about them." },
+                { id: "aduzi", role: "Opens SSH sessions, SFTP and port forwards to the machines the code runs on." },
+                { id: "polyweave", role: "Makes 3D assets from a declaration of what each must satisfy, checking every render." },
+              ],
+            },
+            {
+              title: "Test",
+              text: "A check the agent can run and read, so a change is proven before it is shipped.",
+              items: [{ id: "winwright", role: "Drives a Windows app from a test, and reports a check that could not run as its own verdict." }],
+            },
+            {
+              title: "Commit",
+              text: "One task, one commit, with a message that says what changed.",
+              items: [{ id: "commitclerk", role: "Every project: writes the message from the staged diff, under the title you give it." }],
+            },
+            {
+              title: "Observe",
+              text: "What the work cost, where the time went, and whether anyone can find the result.",
+              items: [
+                { id: "claude-tray", role: "Every project: the rate-limit percentage, always in the tray." },
+                { id: "claude-code-usage", role: "What a task costs and how far each plan carries you, measured from session transcripts." },
+                { id: "claude-code-time-study", role: "Where the hours went on an AI-assisted project, from session records and git history." },
+                { id: "askround", role: "Whether ChatGPT, Gemini, Claude and Perplexity name your product, and beside which rivals." },
+              ],
+            },
+          ],
+        },
+        { kind: "paragraph", runs: ["Elsewhere in the catalogue, outside this loop:"] },
+        {
+          kind: "products",
+          items: [
+            { id: "mini-gpt", role: "A character-level GPT written from scratch in plain Java, for seeing what a language model does inside." },
+            { id: "transmiti", role: "PlayStation Remote Play as a Windows app." },
+            { id: "modelado", role: "An application: a photo becomes a 3D object or a relief, on your own PC." },
+            { id: "revelei", role: "An application: upscale, restore and clean up photos, on your own PC." },
+            { id: "piano", role: "An application: a piano Claude Code can write scores for, play and teach from." },
+          ],
+        },
+      ],
+    },
+    {
       id: "install",
       title: "Install the toolchain",
       blocks: [

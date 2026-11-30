@@ -231,6 +231,15 @@ for (const g of app.GUIDES) {
   }
 }
 
+// AG39 — the project map reaches every workbench, utility and lab project: one guide
+// links each of them, so no project is left without an entrance from the workflow.
+const mapped = new Set(app.GUIDES.flatMap((g) => app.guideProducts(g)))
+for (const p of PROJECTS.filter((x) => x.lines.some((l) => ["workbench", "utilities", "lab"].includes(l)))) {
+  check("AG39", mapped.has(p.id), `no guide maps ${p.name}`)
+}
+const map = app.GUIDES.find((g) => g.sections.some((s) => s.blocks.some((b) => b.kind === "stages")))
+check("AG39", map && page(app.guidePath(map)).includes("data-guide-stages") && read(`${app.outputDir(app.guidePath(map))}/index.md`).includes("### 1. Plan"), "the project map is missing from the guide or its twin")
+
 // AG13 — the plugins page lists every plugin in the manifest Claude Code reads.
 const manifest = JSON.parse(readFileSync(join(REPO, ".claude-plugin", "marketplace.json"), "utf8"))
 const plugins = page("/plugins/")

@@ -113,25 +113,42 @@ function Block({ block }: Readonly<{ block: GuideBlock }>) {
         </div>
       )
     case "products":
+      return <ProductCards items={block.items} />
+    case "stages":
       return (
-        <ul className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] gap-3 p-0">
-          {block.items.map(({ id, role }) => {
-            const p = projectById(id)
-            return (
-              <li key={id}>
-                <a href={productPath(p)} className="hub-accent flex h-full items-start gap-3 rounded-[var(--vg-radius-control)] border border-border bg-card p-3 hover:border-[var(--vg-brand-light)]" style={accentStyle(p)}>
-                  <ProjectTile project={p} />
-                  <span className="min-w-0">
-                    <b className="block">{p.name}</b>
-                    <small className="block leading-snug text-muted-foreground">{role}</small>
-                  </span>
-                </a>
-              </li>
-            )
-          })}
-        </ul>
+        <ol className="m-0 flex list-none flex-col gap-4 p-0" data-guide-stages>
+          {block.stages.map((s, i) => (
+            <li key={s.title} className="hub-card">
+              <span className="hub-kind">Stage {i + 1}</span>
+              <h3 className="m-0 text-xl font-bold">{s.title}</h3>
+              <p className="m-0 leading-relaxed text-muted-foreground">{s.text}</p>
+              <ProductCards items={s.items} />
+            </li>
+          ))}
+        </ol>
       )
   }
+}
+
+function ProductCards({ items }: Readonly<{ items: { id: string; role: string }[] }>) {
+  return (
+    <ul className="hub-above m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] gap-3 p-0">
+      {items.map(({ id, role }) => {
+        const p = projectById(id)
+        return (
+          <li key={id}>
+            <a href={productPath(p)} className="hub-accent flex h-full items-start gap-3 rounded-[var(--vg-radius-control)] border border-border bg-card p-3 hover:border-[var(--vg-brand-light)]" style={accentStyle(p)}>
+              <ProjectTile project={p} />
+              <span className="min-w-0">
+                <b className="block">{p.name}</b>
+                <small className="block leading-snug text-muted-foreground">{role}</small>
+              </span>
+            </a>
+          </li>
+        )
+      })}
+    </ul>
+  )
 }
 
 export function Guide({ guide }: Readonly<{ guide: GuideData }>) {

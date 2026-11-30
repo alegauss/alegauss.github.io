@@ -22,6 +22,9 @@ export type GuideBlock =
   | { kind: "table"; head: string[]; rows: Inline[][] }
   /** Product cards: each links the product page, with the role it plays in this guide. */
   | { kind: "products"; items: { id: string; role: string }[] }
+  /** AG39: a workflow as ordered stages, each naming the products that serve it and the
+   *  one thing each does there. It describes what each tool does, not an integration. */
+  | { kind: "stages"; stages: { title: string; text: string; items: { id: string; role: string }[] }[] }
 
 export interface GuideSection {
   /** The heading's anchor, unique within the guide. */
@@ -61,6 +64,7 @@ export function guideProducts(g: Guide): string[] {
       else if (b.kind === "steps") b.steps.forEach((st) => runs(st.runs))
       else if (b.kind === "table") b.rows.forEach((row) => row.forEach((cell) => runs([cell])))
       else if (b.kind === "products") ids.push(...b.items.map((i) => i.id))
+      else if (b.kind === "stages") b.stages.forEach((st) => ids.push(...st.items.map((i) => i.id)))
     }
   return [...new Set(ids)]
 }
@@ -80,6 +84,8 @@ export const inlineMarkdown = (rs: Inline[]) =>
     })
     .join("")
 
+const productList = (items: { id: string; role: string }[]) => items.map((i) => `- [${nameOf(i.id)}](${absolute(productPath(i.id))}): ${i.role}`).join("\n")
+
 function blockMarkdown(b: GuideBlock): string {
   switch (b.kind) {
     case "paragraph":
@@ -97,7 +103,9 @@ function blockMarkdown(b: GuideBlock): string {
       return [`| ${b.head.map(cell).join(" | ")} |`, `| ${b.head.map(() => "---").join(" | ")} |`, ...b.rows.map((row) => `| ${row.map((c) => cell(inlineMarkdown([c]))).join(" | ")} |`)].join("\n")
     }
     case "products":
-      return b.items.map((i) => `- [${nameOf(i.id)}](${absolute(productPath(i.id))}): ${i.role}`).join("\n")
+      return productList(b.items)
+    case "stages":
+      return b.stages.map((s, i) => [`### ${i + 1}. ${s.title}`, "", s.text, "", productList(s.items)].join("\n")).join("\n\n")
   }
 }
 

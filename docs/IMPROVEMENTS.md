@@ -37,14 +37,6 @@ that search runs on Viglet Turing.
 
 ## Block F — A starting guide that connects every project
 
-### §AG39 Project map
-
-The map is data: one stage per step of the workflow, each naming the catalogue projects
-that serve it and the one thing each does there. It renders in the guide and in its
-twin, and every project it names links to its product page, so one page reaches every
-workbench, lab and utility project. It describes what each tool does today and claims no
-runtime integration between them.
-
 ### §AG40 Entrance to the guide
 
 The header NAV and footer FOOT in Layout.tsx gain a Guides entry, and the home page's
