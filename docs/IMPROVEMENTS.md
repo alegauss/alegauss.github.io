@@ -37,12 +37,6 @@ that search runs on Viglet Turing.
 
 ## Block F — A starting guide that connects every project
 
-### §AG41 Guide back links
-
-Each product a guide names, in a product card or a link, gets a "Learn it in a guide"
-link on its product page and in its twin, pointing at the section that uses it. The
-links are derived from the guide data, so a guide edit cannot leave a stale back link.
-
 ### §AG42 Guide structured data
 
 A guide page publishes TechArticle data with its title, description, review date and

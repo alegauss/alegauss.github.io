@@ -1,6 +1,6 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
-import { guideMarkdown, guidePath, guideProducts } from "../src/data/guide.ts"
+import { guideLinks, guideMarkdown, guidePath, guideProducts } from "../src/data/guide.ts"
 
 const fixture = {
   slug: "fixture",
@@ -54,6 +54,12 @@ test("AG37: the Markdown twin renders every block from the same data", () => {
   assert.ok(md.includes("> **Warning:** Mind the `a|b` pipe."))
   assert.ok(md.includes("| Tool | Job |\n| --- | --- |\n| [winwright](https://alegauss.com/products/winwright/) | Drives a\\|b |"))
   assert.ok(md.includes("- [FreeHarbor](https://alegauss.com/products/freeharbor/): Runs containers."))
+})
+
+test("AG41: a product links back to each guide section that names it, and only those", () => {
+  assert.deepEqual(guideLinks([fixture], "roadkeep").map((l) => l.href), ["/guides/fixture/#start", "/guides/fixture/#then"])
+  assert.deepEqual(guideLinks([fixture], "commitclerk").map((l) => l.href), ["/guides/fixture/#start"])
+  assert.deepEqual(guideLinks([fixture], "modelado"), [])
 })
 
 test("AG39: a stages map renders each stage in order with the products that serve it", () => {

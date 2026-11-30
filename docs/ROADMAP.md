@@ -14,7 +14,6 @@
 
 ## Block F — A starting guide that connects every project
 
-- 📋 **AG41** (deps: AG38 ✅, AG39 ✅) **Product pages do not link back to the guide steps that use them** — Reciprocal links, derived from the guide data as AG23 derives development relationships, let a reader land on a tool and find where it fits. → §AG41
 - 📋 **AG42** (deps: AG37 ✅) **Guide pages carry no Article or HowTo structured data** — Search engines and answer engines read a walkthrough's steps from HowTo data; the product pages already publish SoftwareApplication. → §AG42
 
 ## Done when — AG14

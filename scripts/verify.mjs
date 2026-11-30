@@ -253,6 +253,19 @@ const methodSection = home.slice(home.indexOf('id="our-method"'), home.indexOf('
 check("AG40", methodSection.includes(`href="${start}"`) && methodSection.includes("data-guide-entrance"), "the home method section lacks the guide card")
 check("AG40", read("index.md").includes(`${SITE.origin}${start}`), "the home Markdown twin lacks the guide link")
 
+// AG41 — every product a guide names links back to each section that names it, on its
+// page and in its twin, and each link lands on a heading that exists.
+for (const p of PROJECTS) {
+  const links = app.guideLinks(app.GUIDES, p.id)
+  const path = app.productPath(p)
+  check("AG41", links.length === 0 || page(path).includes("data-product-guides"), `${p.name} lacks its guide links`)
+  for (const l of links) {
+    check("AG41", page(path).includes(`href="${l.href}"`), `${p.name}'s page does not link ${l.href}`)
+    check("AG41", read(`${app.outputDir(path)}/index.md`).includes(`${SITE.origin}${l.href}`), `${p.name}'s twin does not link ${l.href}`)
+    check("AG41", page(app.guidePath(l.guide)).includes(`id="${l.section.id}"`), `${l.href} lands on no heading`)
+  }
+}
+
 // AG13 — the plugins page lists every plugin in the manifest Claude Code reads.
 const manifest = JSON.parse(readFileSync(join(REPO, ".claude-plugin", "marketplace.json"), "utf8"))
 const plugins = page("/plugins/")

@@ -52,22 +52,35 @@ export const guidePath = (g: Guide | string) => `/guides/${typeof g === "string"
 
 const nameOf = (id: string) => PROJECTS.find((p) => p.id === id)?.name ?? id
 
-/** Every product id a guide names, in cards or inline, once each, in order. */
-export function guideProducts(g: Guide): string[] {
+/** Every product id one section names, in cards or inline, once each, in order. */
+export function sectionProducts(s: GuideSection): string[] {
   const ids: string[] = []
   const runs = (rs: Inline[]) => {
     for (const r of rs) if (typeof r === "object" && "product" in r) ids.push(r.product)
   }
-  for (const s of g.sections)
-    for (const b of s.blocks) {
-      if (b.kind === "paragraph" || b.kind === "note") runs(b.runs)
-      else if (b.kind === "steps") b.steps.forEach((st) => runs(st.runs))
-      else if (b.kind === "table") b.rows.forEach((row) => row.forEach((cell) => runs([cell])))
-      else if (b.kind === "products") ids.push(...b.items.map((i) => i.id))
-      else if (b.kind === "stages") b.stages.forEach((st) => ids.push(...st.items.map((i) => i.id)))
-    }
+  for (const b of s.blocks) {
+    if (b.kind === "paragraph" || b.kind === "note") runs(b.runs)
+    else if (b.kind === "steps") b.steps.forEach((st) => runs(st.runs))
+    else if (b.kind === "table") b.rows.forEach((row) => row.forEach((cell) => runs([cell])))
+    else if (b.kind === "products") ids.push(...b.items.map((i) => i.id))
+    else if (b.kind === "stages") b.stages.forEach((st) => ids.push(...st.items.map((i) => i.id)))
+  }
   return [...new Set(ids)]
 }
+
+/** Every product id a guide names, once each, in order. */
+export const guideProducts = (g: Guide): string[] => [...new Set(g.sections.flatMap(sectionProducts))]
+
+export interface GuideLink {
+  guide: Guide
+  section: GuideSection
+  href: string
+}
+
+/** AG41: the guide sections that name a product, for its page's back links. Derived from
+ *  the guides themselves, so a guide edit cannot leave a stale link behind. */
+export const guideLinks = (guides: Guide[], productId: string): GuideLink[] =>
+  guides.flatMap((guide) => guide.sections.filter((section) => sectionProducts(section).includes(productId)).map((section) => ({ guide, section, href: `${guidePath(guide)}#${section.id}` })))
 
 const fence = (code: string, lang = "") => {
   const ticks = "`".repeat(Math.max(3, ...[...code.matchAll(/`+/g)].map((m) => m[0].length + 1)))

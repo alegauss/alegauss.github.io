@@ -20,7 +20,7 @@ import { DEMONSTRATIONS } from "./data/demonstrations.ts"
 import { SHOWCASE_IDS } from "./components/HomeShowcase.tsx"
 import { developmentRelations } from "./data/relationships.ts"
 import { GUIDES } from "./data/guides/index.ts"
-import { guideMarkdown, guidePath } from "./data/guide.ts"
+import { guideLinks, guideMarkdown, guidePath } from "./data/guide.ts"
 import { GETTING_STARTED } from "./data/guides/getting-started.ts"
 
 const link = (text: string, href: string) => `[${text}](${/^https?:/.test(href) ? href : absolute(href)})`
@@ -71,6 +71,8 @@ function product(p: Project): string {
     out.push("", "## Install")
     for (const s of steps) out.push("", `${s.label}:`, "", "```", s.command, "```")
   }
+  const guides = guideLinks(GUIDES, p.id)
+  if (guides.length) out.push("", "## Learn it in a guide", "", ...guides.map((l) => `- ${link(l.section.title, l.href)} · ${l.guide.title}`))
   out.push("", "## What comes next", "", `From ${r.roadmapFile} at ${r.sha.slice(0, 7)}.`)
   const open = r.blocks.filter((b) => b.open.length)
   if (!open.length) out.push("", "Nothing is open on this product's roadmap right now.")

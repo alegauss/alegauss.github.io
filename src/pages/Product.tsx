@@ -12,6 +12,7 @@ import { NumberStats } from "../components/Numbers.tsx"
 import { Inline } from "../components/Inline.tsx"
 import { AvailabilityBadge, AvailabilityEvidence, availabilityAction } from "../components/Availability.tsx"
 import { ProductRelations } from "../components/ProductRelations.tsx"
+import { ProductGuides } from "../components/ProductGuides.tsx"
 import { ProductDemonstration } from "../components/ProductDemonstration.tsx"
 import { DEMONSTRATIONS } from "../data/demonstrations.ts"
 
@@ -199,6 +200,7 @@ export function Product({ project }: { project: Project }) {
         <div className="flex flex-wrap gap-8">
           <div className="min-w-0 flex-[999_1_560px]">
             <Install project={project} />
+            <ProductGuides project={project} />
             <ProductRelations project={project} />
             <WhatComesNext project={project} />
           </div>
