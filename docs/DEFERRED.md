@@ -13,3 +13,5 @@
 
 ## Block E — Visual hierarchy and first-visit confidence
 
+## Block F — A starting guide that connects every project
+

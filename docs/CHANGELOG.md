@@ -18,7 +18,7 @@
 - ✅ **AG9** **A product page cannot say what comes next, though each roadmap already holds it** — Each product page lists its roadmap's open blocks and lines at the commit the build read, and says so when nothing is open rather than hiding the section.
 - ✅ **AG10** **Product pages show no public numbers: stars, latest release, downloads** — A build step reads stars, the latest release and its downloads, and PyPI downloads, from public endpoints only; pages show them with an as-of date and a daily rebuild.
 - ✅ **AG11** **No page explains the method the Agent Workbench tools add up to** — /method/ walks the workflow one Workbench tool per step and quotes five Lab figures, each with the sentence it comes from and a link to it.
-- ✅ **AG16** **The method page lists one step per tool and never says which tools a Windows app, a service or a game needs** — C:/Program Files/Git/method/ opens on three tracks side by side, each naming the tools it adds and the shared core of roadkeep, commitclerk and Claude Code Tray.
+- ✅ **AG16** **The method page lists one step per tool and never says which tools a Windows app, a service or a game needs** — /method/ opens on three tracks side by side, each naming the tools it adds and the shared core of roadkeep, commitclerk and Claude Code Tray.
 
 ## Block C — A vendor's reach
 
@@ -64,3 +64,6 @@
   checked **The mobile notice is smaller without weakening the consent choice** At 360/390px the panel is visibly shorter than the baseline; at 320px and 200% text zoom it remains readable with 44px targets; choices are equally clear; refusal persists, settings reopen, and analytics stays unloaded before consent and after refusal.
 - ✅ **AG33** **Allowing analytics again after revocation leaves the disable flag set** — Granting analytics after revocation clears its disable flag without duplicating the script, covered by browser regressions for consent changes, stored refusal and mobile controls.
   checked **Grant revoke and grant again apply the latest choice** A browser regression verifies no script before consent or after stored refusal; allow loads one script, decline disables it, and another allow clears the disable flag without a second script; settings and stored choices remain usable.
+
+## Block F — A starting guide that connects every project
+
