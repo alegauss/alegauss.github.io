@@ -69,3 +69,4 @@
 
 - ✅ **AG35** **The deploy workflow never runs npm test, so a failing catalogue test still publishes the site** — The deploy workflow runs npm test before the build, so a failing catalogue or guide content test stops the site from publishing.
 - ✅ **AG36** **The roadkeep-gui project skill in .claude names another repository, its RG prefix and commands this site does not have** — The project skill is written for this site: AG prefix, its typecheck, node --test and build gates, and run-commit.cmd staged by path.
+- ✅ **AG37** **Long-form pages are TSX with a separate hand-written Markdown twin, so each article is two copies that drift** — A guide is one typed file under src/data/guides/; its page, Markdown twin, route, sitemap row, llms.txt line and OG card come from it (design recorded in `src/data/guide.ts`).

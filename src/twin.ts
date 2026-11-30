@@ -19,6 +19,8 @@ import { homeUpdates } from "./pages/Home.tsx"
 import { DEMONSTRATIONS } from "./data/demonstrations.ts"
 import { SHOWCASE_IDS } from "./components/HomeShowcase.tsx"
 import { developmentRelations } from "./data/relationships.ts"
+import { GUIDES } from "./data/guides/index.ts"
+import { guideMarkdown, guidePath } from "./data/guide.ts"
 
 const link = (text: string, href: string) => `[${text}](${/^https?:/.test(href) ? href : absolute(href)})`
 const item = (p: Project) => `- ${link(p.name, productPath(p))} — ${MATURITY_LABELS[p.availability.state]} (${p.availability.channel}). ${p.blurb}`
@@ -131,6 +133,8 @@ function body(path: string): string {
   if (line) return [`# ${line.name}`, "", line.promise, "", line.lead, "", ...PROJECTS.filter((p) => p.lines.includes(line.id)).map(item)].join("\n")
   const p = PROJECTS.find((x) => productPath(x) === path)
   if (p) return product(p)
+  const guide = GUIDES.find((g) => guidePath(g) === path)
+  if (guide) return guideMarkdown(guide)
   if (path.startsWith("/changelog/")) {
     const id = path.split("/")[2]
     const proj = PROJECTS.find((x) => x.id === id)
@@ -208,7 +212,7 @@ export const twin = (path: string) => `${body(path)}\n`
 
 /** llms.txt: the site's index for a language model, in the llmstxt.org shape. */
 export function llmsTxt(): string {
-  const sections = ["Site", "Product lines", "Products", "Changelog"] as const
+  const sections = ["Site", "Guides", "Product lines", "Products", "Changelog"] as const
   return (
     [
       `# ${SITE.name}`,

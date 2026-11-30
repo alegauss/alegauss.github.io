@@ -37,16 +37,6 @@ that search runs on Viglet Turing.
 
 ## Block F — A starting guide that connects every project
 
-### §AG37 Guides as data
-
-The method page shows the cost: Method.tsx and a branch in twin.ts state the same facts
-twice, and nothing checks that they agree. A guide is a list of sections, each a list of
-typed blocks (paragraph runs, steps, code, a prompt to type, a note, a table, product
-cards). One component renders the blocks to HTML and one function renders the same
-blocks to the Markdown twin, so a new guide is one file under src/data/guides/, and its
-route, sitemap row, llms.txt line and OG card follow from the route table as they do for
-products. verify checks that every product a guide names exists in the catalogue.
-
 ### §AG38 Getting started guide
 
 Written for a developer with nothing installed: winget installs, Claude Code and its VS

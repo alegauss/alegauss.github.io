@@ -1,0 +1,114 @@
+/* AG37: a long-form guide as typed data. The page (src/pages/Guide.tsx) and its Markdown
+   twin (guideMarkdown, below) are both rendered from one Guide, so an article is one file
+   under src/data/guides/ and the two copies cannot drift. The route, sitemap row,
+   llms.txt line and OG card come from the route table, as they do for products, and
+   scripts/verify.mjs checks that every product a guide names is in the catalogue. */
+
+import { PROJECTS } from "./projects.ts"
+import { absolute, productPath } from "./links.ts"
+
+/** A run of inline text: plain words, inline code, an outside link or a product's name
+ *  linked to its page. */
+export type Inline = string | { code: string } | { text: string; href: string } | { product: string }
+
+export type GuideBlock =
+  | { kind: "paragraph"; runs: Inline[] }
+  /** Numbered steps, each a short title and what to do; `code` is typed in a terminal. */
+  | { kind: "steps"; steps: { title: string; runs: Inline[]; code?: string }[] }
+  | { kind: "code"; code: string; lang?: string; caption?: string }
+  /** Words the reader types to the coding agent, as opposed to a shell command. */
+  | { kind: "prompt"; text: string }
+  | { kind: "note"; tone: "note" | "warning"; runs: Inline[] }
+  | { kind: "table"; head: string[]; rows: Inline[][] }
+  /** Product cards: each links the product page, with the role it plays in this guide. */
+  | { kind: "products"; items: { id: string; role: string }[] }
+
+export interface GuideSection {
+  /** The heading's anchor, unique within the guide. */
+  id: string
+  title: string
+  blocks: GuideBlock[]
+}
+
+export interface Guide {
+  /** Served at /guides/<slug>/. */
+  slug: string
+  /** The page's h1, and the start of its title tag. */
+  title: string
+  /** One or two sentences under the title, also the meta description. */
+  description: string
+  eyebrow: string
+  /** The OG card's two lines: the title and its accented ending. */
+  card: { title: string; accent: string; line: string }
+  /** When the steps were last walked through end to end, YYYY-MM-DD. */
+  reviewed: string
+  sections: GuideSection[]
+}
+
+export const guidePath = (g: Guide | string) => `/guides/${typeof g === "string" ? g : g.slug}/`
+
+const nameOf = (id: string) => PROJECTS.find((p) => p.id === id)?.name ?? id
+
+/** Every product id a guide names, in cards or inline, once each, in order. */
+export function guideProducts(g: Guide): string[] {
+  const ids: string[] = []
+  const runs = (rs: Inline[]) => {
+    for (const r of rs) if (typeof r === "object" && "product" in r) ids.push(r.product)
+  }
+  for (const s of g.sections)
+    for (const b of s.blocks) {
+      if (b.kind === "paragraph" || b.kind === "note") runs(b.runs)
+      else if (b.kind === "steps") b.steps.forEach((st) => runs(st.runs))
+      else if (b.kind === "table") b.rows.forEach((row) => row.forEach((cell) => runs([cell])))
+      else if (b.kind === "products") ids.push(...b.items.map((i) => i.id))
+    }
+  return [...new Set(ids)]
+}
+
+const fence = (code: string, lang = "") => {
+  const ticks = "`".repeat(Math.max(3, ...[...code.matchAll(/`+/g)].map((m) => m[0].length + 1)))
+  return `${ticks}${lang}\n${code}\n${ticks}`
+}
+
+export const inlineMarkdown = (rs: Inline[]) =>
+  rs
+    .map((r) => {
+      if (typeof r === "string") return r
+      if ("code" in r) return `\`${r.code}\``
+      if ("product" in r) return `[${nameOf(r.product)}](${absolute(productPath(r.product))})`
+      return `[${r.text}](${/^https?:/.test(r.href) ? r.href : absolute(r.href)})`
+    })
+    .join("")
+
+function blockMarkdown(b: GuideBlock): string {
+  switch (b.kind) {
+    case "paragraph":
+      return inlineMarkdown(b.runs)
+    case "steps":
+      return b.steps.map((s, i) => [`${i + 1}. **${s.title}** ${inlineMarkdown(s.runs)}`, ...(s.code ? ["", fence(s.code).replace(/^/gm, "   ")] : [])].join("\n")).join("\n")
+    case "code":
+      return [...(b.caption ? [b.caption, ""] : []), fence(b.code, b.lang)].join("\n")
+    case "prompt":
+      return `Type to the agent:\n\n${b.text.replace(/^/gm, "> ")}`
+    case "note":
+      return `> **${b.tone === "warning" ? "Warning" : "Note"}:** ${inlineMarkdown(b.runs)}`
+    case "table": {
+      const cell = (s: string) => s.replace(/\|/g, "\\|")
+      return [`| ${b.head.map(cell).join(" | ")} |`, `| ${b.head.map(() => "---").join(" | ")} |`, ...b.rows.map((row) => `| ${row.map((c) => cell(inlineMarkdown([c]))).join(" | ")} |`)].join("\n")
+    }
+    case "products":
+      return b.items.map((i) => `- [${nameOf(i.id)}](${absolute(productPath(i.id))}): ${i.role}`).join("\n")
+  }
+}
+
+/** The guide's Markdown twin: the same sections and blocks the page renders. */
+export function guideMarkdown(g: Guide): string {
+  return [
+    `# ${g.title}`,
+    "",
+    g.description,
+    "",
+    `Last walked through: ${g.reviewed}`,
+    ...g.sections.flatMap((s) => ["", `## ${s.title}`, ...s.blocks.flatMap((b) => ["", blockMarkdown(b)])]),
+  ].join("\n")
+}

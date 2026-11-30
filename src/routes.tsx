@@ -11,6 +11,9 @@ import { Changelog, type ChangelogScope } from "./pages/Changelog.tsx"
 import { Method } from "./pages/Method.tsx"
 import { Plugins } from "./pages/Plugins.tsx"
 import { NotFound } from "./pages/NotFound.tsx"
+import { Guide } from "./pages/Guide.tsx"
+import { GUIDES } from "./data/guides/index.ts"
+import { guidePath } from "./data/guide.ts"
 
 /* The route table: every page the hub serves, built from the catalogue, so adding a
    project adds its product page, its changelog page, its sitemap row, its llms.txt line
@@ -33,7 +36,7 @@ export interface Route {
   /** Listed in the sitemap and llms.txt. The 404 page is a route and not a page to index. */
   index: boolean
   /** The section llms.txt files it under. */
-  section: "Site" | "Product lines" | "Products" | "Changelog"
+  section: "Site" | "Guides" | "Product lines" | "Products" | "Changelog"
   render: () => ReactNode
 }
 
@@ -103,6 +106,15 @@ export const ROUTES: Route[] = [
     section: "Site",
     render: () => <Method />,
   },
+  ...GUIDES.map<Route>((g) => ({
+    path: guidePath(g),
+    title: `${g.title} — Alegauss`,
+    description: g.description,
+    card: { eyebrow: g.eyebrow, title: [g.card.title], titleAccent: g.card.accent, line: g.card.line },
+    index: true,
+    section: "Guides",
+    render: () => <Guide guide={g} />,
+  })),
   {
     path: "/plugins/",
     title: "Claude Code plugins — Alegauss",

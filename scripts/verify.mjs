@@ -212,6 +212,25 @@ for (const use of app.METHOD_USES) {
 }
 for (const p of PROJECTS.filter((x) => x.lines.includes("workbench"))) check("AG11", method.includes(`href="${app.productPath(p)}"`), `the method page does not link ${p.name}`)
 
+// AG37 — a guide names only products in the catalogue, and its page and Markdown twin
+// carry the same sections, both rendered from the one Guide in src/data/guides/.
+for (const g of app.GUIDES) {
+  const path = app.guidePath(g)
+  for (const id of app.guideProducts(g)) check("AG37", PROJECTS.some((p) => p.id === id), `${path} names "${id}", which is not in the catalogue`)
+  check("AG37", new Set(g.sections.map((s) => s.id)).size === g.sections.length, `${path} repeats a section id`)
+  if (!existsSync(join(DIST, app.outputDir(path), "index.html"))) {
+    check("AG37", false, `${path} is missing`)
+    continue
+  }
+  const text = page(path)
+  const markdown = read(`${app.outputDir(path)}/index.md`)
+  check("AG37", markdown === `${app.guideMarkdown(g)}\n`, `${path}'s Markdown twin is not the guide's own rendering`)
+  for (const s of g.sections) {
+    check("AG37", text.includes(`id="${s.id}"`) && text.includes(html(s.title)), `${path} lacks the section ${s.title}`)
+    check("AG37", markdown.includes(`## ${s.title}`), `${path}'s twin lacks the section ${s.title}`)
+  }
+}
+
 // AG13 — the plugins page lists every plugin in the manifest Claude Code reads.
 const manifest = JSON.parse(readFileSync(join(REPO, ".claude-plugin", "marketplace.json"), "utf8"))
 const plugins = page("/plugins/")
