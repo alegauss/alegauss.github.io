@@ -13,6 +13,8 @@ import { Island } from "../islands.tsx"
 import { PLATFORMS } from "../data/catalogue.ts"
 import { MATURITY_LABELS } from "../data/availability.ts"
 import { HomeShowcase } from "../components/HomeShowcase.tsx"
+import { guidePath } from "../data/guide.ts"
+import { GETTING_STARTED } from "../data/guides/getting-started.ts"
 
 /** schema.org for the author (AG15): the Person every product page's `author` points at by @id. */
 export function personJsonLd() {
@@ -115,7 +117,15 @@ export function Home() {
       </section>
 
       <section className="vg-site-section" id="our-method">
-        <div className="vg-site-wrap grid gap-4 md:grid-cols-2">
+        <div className="vg-site-wrap grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <a href={guidePath(GETTING_STARTED)} className="hub-card" data-guide-entrance>
+            <div className="vg-site-eyebrow m-0">{GETTING_STARTED.eyebrow}</div>
+            <h3 className="m-0 text-2xl font-extrabold tracking-tight">{GETTING_STARTED.title}.</h3>
+            <p className="m-0 text-muted-foreground">{GETTING_STARTED.description}</p>
+            <span className="mt-auto font-semibold" style={{ color: "var(--vg-brand)" }}>
+              Start the guide →
+            </span>
+          </a>
           <a href="/method/" className="hub-card">
             <div className="vg-site-eyebrow m-0">The method</div>
             <h3 className="m-0 text-2xl font-extrabold tracking-tight">Built with our own tools.</h3>

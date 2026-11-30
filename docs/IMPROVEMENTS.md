@@ -37,12 +37,6 @@ that search runs on Viglet Turing.
 
 ## Block F — A starting guide that connects every project
 
-### §AG40 Entrance to the guide
-
-The header NAV and footer FOOT in Layout.tsx gain a Guides entry, and the home page's
-method section (#our-method) gains a third card that opens the getting-started guide.
-verify keeps the AG24 order of the home sections.
-
 ### §AG41 Guide back links
 
 Each product a guide names, in a product card or a link, gets a "Learn it in a guide"

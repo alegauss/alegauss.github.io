@@ -21,6 +21,7 @@ import { SHOWCASE_IDS } from "./components/HomeShowcase.tsx"
 import { developmentRelations } from "./data/relationships.ts"
 import { GUIDES } from "./data/guides/index.ts"
 import { guideMarkdown, guidePath } from "./data/guide.ts"
+import { GETTING_STARTED } from "./data/guides/getting-started.ts"
 
 const link = (text: string, href: string) => `[${text}](${/^https?:/.test(href) ? href : absolute(href)})`
 const item = (p: Project) => `- ${link(p.name, productPath(p))} — ${MATURITY_LABELS[p.availability.state]} (${p.availability.channel}). ${p.blurb}`
@@ -113,6 +114,7 @@ function body(path: string): string {
       "## Built with our own tools",
       "",
       SITE.method,
+      link(`${GETTING_STARTED.title} (getting-started guide)`, guidePath(GETTING_STARTED)),
       link("Read the method and project evidence", "/method/"),
       "",
       "## Every product",

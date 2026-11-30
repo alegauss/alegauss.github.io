@@ -6,16 +6,20 @@ import { LINES } from "../data/lines.ts"
 import { PROJECTS } from "../data/projects.ts"
 import { linePath, productPath } from "../data/links.ts"
 import { Island } from "../islands.tsx"
+import { guidePath } from "../data/guide.ts"
+import { GETTING_STARTED } from "../data/guides/getting-started.ts"
 
 const NAV = [
   { href: "/#lines", label: "Lines" },
   { href: "/#products", label: "Products" },
+  { href: guidePath(GETTING_STARTED), label: "Get started" },
   { href: "/method/", label: "Method" },
   { href: "/changelog/", label: "Changelog" },
   { href: "/plugins/", label: "Plugins" },
 ]
 
 const FOOT = [
+  { href: guidePath(GETTING_STARTED), label: "Get started" },
   { href: "/method/", label: "Method" },
   { href: "/changelog/", label: "Changelog" },
   { href: "/plugins/", label: "Plugins" },

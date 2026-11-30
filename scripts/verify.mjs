@@ -240,6 +240,19 @@ for (const p of PROJECTS.filter((x) => x.lines.some((l) => ["workbench", "utilit
 const map = app.GUIDES.find((g) => g.sections.some((s) => s.blocks.some((b) => b.kind === "stages")))
 check("AG39", map && page(app.guidePath(map)).includes("data-guide-stages") && read(`${app.outputDir(app.guidePath(map))}/index.md`).includes("### 1. Plan"), "the project map is missing from the guide or its twin")
 
+// AG40 — a first-time visitor reaches the starting guide from the header, the footer and
+// the home page's method section, which still comes before the catalogue (AG24).
+const start = app.guidePath("getting-started")
+for (const r of ["/", "/method/", app.productPath("roadkeep")]) {
+  const nav = page(r).match(/<nav[\s\S]*?<\/nav>/)?.[0] ?? ""
+  const foot = page(r).match(/<footer[\s\S]*?<\/footer>/)?.[0] ?? ""
+  check("AG40", nav.includes(`href="${start}"`), `${r}'s header does not lead to ${start}`)
+  check("AG40", foot.includes(`href="${start}"`), `${r}'s footer does not lead to ${start}`)
+}
+const methodSection = home.slice(home.indexOf('id="our-method"'), home.indexOf('id="products"'))
+check("AG40", methodSection.includes(`href="${start}"`) && methodSection.includes("data-guide-entrance"), "the home method section lacks the guide card")
+check("AG40", read("index.md").includes(`${SITE.origin}${start}`), "the home Markdown twin lacks the guide link")
+
 // AG13 — the plugins page lists every plugin in the manifest Claude Code reads.
 const manifest = JSON.parse(readFileSync(join(REPO, ".claude-plugin", "marketplace.json"), "utf8"))
 const plugins = page("/plugins/")
