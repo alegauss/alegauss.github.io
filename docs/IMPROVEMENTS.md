@@ -82,13 +82,6 @@ A guide page publishes TechArticle data with its title, description, review date
 author, and HowTo data whose steps are the guide's numbered sections, inline as
 Product.tsx publishes SoftwareApplication.
 
-### §AG35 Tests in the deploy gate
-
-.github/workflows/deploy.yml installs Node and Python, builds and uploads dist, and runs
-on push, by hand and every day. scripts/*.test.mjs runs only when someone types npm
-test. A step that runs npm test before the build makes the existing filter tests and any
-guide content test a gate on what publishes.
-
 ### §AG36 A project skill for this site
 
 .claude/skills/roadkeep-gui-roadmap-docs/SKILL.md was copied from roadkeep-gui: it names

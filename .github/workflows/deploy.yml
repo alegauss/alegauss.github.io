@@ -50,6 +50,11 @@ jobs:
           npm ci
           pip install "git+https://github.com/alegauss/roadkeep@${ROADKEEP_REF}"
 
+      # The tests gate what publishes (AG35): a failing catalogue or content test stops
+      # the run before the build, so a scheduled rebuild never ships a red tree.
+      - name: Test
+        run: npm test
+
       - name: Build
         run: npm run build
         env:

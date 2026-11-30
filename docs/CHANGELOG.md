@@ -67,3 +67,4 @@
 
 ## Block F — A starting guide that connects every project
 
+- ✅ **AG35** **The deploy workflow never runs npm test, so a failing catalogue test still publishes the site** — The deploy workflow runs npm test before the build, so a failing catalogue or guide content test stops the site from publishing.
