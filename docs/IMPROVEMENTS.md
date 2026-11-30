@@ -36,9 +36,3 @@ that search runs on Viglet Turing.
 ## Block E — Visual hierarchy and first-visit confidence
 
 ## Block F — A starting guide that connects every project
-
-### §AG42 Guide structured data
-
-A guide page publishes TechArticle data with its title, description, review date and
-author, and HowTo data whose steps are the guide's numbered sections, inline as
-Product.tsx publishes SoftwareApplication.

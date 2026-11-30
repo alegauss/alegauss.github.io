@@ -6,6 +6,7 @@
 
 import { PROJECTS } from "./projects.ts"
 import { absolute, productPath } from "./links.ts"
+import { SITE } from "./site.ts"
 
 /** A run of inline text: plain words, inline code, an outside link or a product's name
  *  linked to its page. */
@@ -119,6 +120,40 @@ function blockMarkdown(b: GuideBlock): string {
       return productList(b.items)
     case "stages":
       return b.stages.map((s, i) => [`### ${i + 1}. ${s.title}`, "", s.text, "", productList(s.items)].join("\n")).join("\n\n")
+  }
+}
+
+const plain = (rs: Inline[]) =>
+  rs.map((r) => (typeof r === "string" ? r : "code" in r ? r.code : "product" in r ? nameOf(r.product) : r.text)).join("")
+
+/** A section's prose in plain text: its paragraphs and notes, and the titles of its steps. */
+export function sectionText(s: GuideSection): string {
+  const parts: string[] = []
+  for (const b of s.blocks) {
+    if (b.kind === "paragraph" || b.kind === "note") parts.push(plain(b.runs))
+    else if (b.kind === "steps") parts.push(b.steps.map((st) => st.title).join(" "))
+    else if (b.kind === "stages") parts.push(b.stages.map((st) => `${st.title}: ${st.text}`).join(" "))
+  }
+  return parts.join(" ").replace(/\s+/g, " ").trim()
+}
+
+/** AG42: schema.org for a guide — a TechArticle for the page and a HowTo whose steps are
+ *  its numbered sections, each pointing at its own heading. */
+export function guideJsonLd(g: Guide) {
+  const url = absolute(guidePath(g))
+  const author = { "@type": "Person", name: SITE.author, url: SITE.origin }
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "TechArticle", headline: g.title, description: g.description, url, dateModified: g.reviewed, author, inLanguage: "en" },
+      {
+        "@type": "HowTo",
+        name: g.title,
+        description: g.description,
+        url,
+        step: g.sections.map((s, i) => ({ "@type": "HowToStep", position: i + 1, name: s.title, text: sectionText(s) || s.title, url: `${url}#${s.id}` })),
+      },
+    ],
   }
 }
 

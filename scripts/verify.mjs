@@ -224,6 +224,11 @@ for (const g of app.GUIDES) {
   }
   const text = page(path)
   const markdown = read(`${app.outputDir(path)}/index.md`)
+  // AG42 — the page carries a TechArticle and a HowTo with one step per section.
+  const ld = [...text.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]))
+  const graph = ld.flatMap((d) => d["@graph"] ?? [d])
+  check("AG42", graph.some((n) => n["@type"] === "TechArticle" && n.headline === g.title && n.dateModified === g.reviewed), `${path} has no TechArticle JSON-LD`)
+  check("AG42", graph.some((n) => n["@type"] === "HowTo" && n.step?.length === g.sections.length), `${path} has no HowTo with a step per section`)
   check("AG37", markdown === `${app.guideMarkdown(g)}\n`, `${path}'s Markdown twin is not the guide's own rendering`)
   for (const s of g.sections) {
     check("AG37", text.includes(`id="${s.id}"`) && text.includes(html(s.title)), `${path} lacks the section ${s.title}`)

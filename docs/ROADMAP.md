@@ -14,8 +14,6 @@
 
 ## Block F — A starting guide that connects every project
 
-- 📋 **AG42** (deps: AG37 ✅) **Guide pages carry no Article or HowTo structured data** — Search engines and answer engines read a walkthrough's steps from HowTo data; the product pages already publish SoftwareApplication. → §AG42
-
 ## Done when — AG14
 
 - **A Turing site indexes the hub and answers from alegauss.github.io** SITE.search.site

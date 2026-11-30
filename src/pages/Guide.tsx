@@ -2,7 +2,7 @@ import { Fragment } from "react"
 import { Island } from "../islands.tsx"
 import { projectById } from "../data/projects.ts"
 import { productPath } from "../data/links.ts"
-import type { Guide as GuideData, GuideBlock, Inline } from "../data/guide.ts"
+import { guideJsonLd, type Guide as GuideData, type GuideBlock, type Inline } from "../data/guide.ts"
 import { ProjectTile, accentStyle } from "../components/ProjectTile.tsx"
 
 /* AG37: renders a guide's blocks to HTML. Its Markdown twin is guideMarkdown in
@@ -154,6 +154,7 @@ function ProductCards({ items }: Readonly<{ items: { id: string; role: string }[
 export function Guide({ guide }: Readonly<{ guide: GuideData }>) {
   return (
     <article className="hub-prose" data-guide={guide.slug}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(guideJsonLd(guide)).replace(/</g, "\\u003c") }} />
       <header className="vg-site-wrap max-w-[820px]! pt-16! pb-6!">
         <div className="vg-site-eyebrow">{guide.eyebrow}</div>
         <h1 className="m-0 mb-4 text-5xl font-black tracking-tight">{guide.title}</h1>

@@ -1,6 +1,6 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
-import { guideLinks, guideMarkdown, guidePath, guideProducts } from "../src/data/guide.ts"
+import { guideJsonLd, guideLinks, guideMarkdown, guidePath, guideProducts } from "../src/data/guide.ts"
 
 const fixture = {
   slug: "fixture",
@@ -60,6 +60,17 @@ test("AG41: a product links back to each guide section that names it, and only t
   assert.deepEqual(guideLinks([fixture], "roadkeep").map((l) => l.href), ["/guides/fixture/#start", "/guides/fixture/#then"])
   assert.deepEqual(guideLinks([fixture], "commitclerk").map((l) => l.href), ["/guides/fixture/#start"])
   assert.deepEqual(guideLinks([fixture], "modelado"), [])
+})
+
+test("AG42: a guide publishes a TechArticle and a HowTo whose steps are its sections", () => {
+  const [article, howTo] = guideJsonLd(fixture)["@graph"]
+  assert.equal(article["@type"], "TechArticle")
+  assert.equal(article.headline, fixture.title)
+  assert.equal(article.dateModified, "2026-11-30")
+  assert.equal(article.author.name, "Alexandre Oliveira")
+  assert.equal(howTo["@type"], "HowTo")
+  assert.deepEqual(howTo.step.map((s) => [s.position, s.name, s.url]), [[1, "Start", "https://alegauss.com/guides/fixture/#start"], [2, "Then", "https://alegauss.com/guides/fixture/#then"]])
+  assert.ok(howTo.step[0].text.startsWith("Install roadkeep and run npm test; see the docs. Clone. Commit."))
 })
 
 test("AG39: a stages map renders each stage in order with the products that serve it", () => {
