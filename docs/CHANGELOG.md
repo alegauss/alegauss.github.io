@@ -68,3 +68,4 @@
 ## Block F — A starting guide that connects every project
 
 - ✅ **AG35** **The deploy workflow never runs npm test, so a failing catalogue test still publishes the site** — The deploy workflow runs npm test before the build, so a failing catalogue or guide content test stops the site from publishing.
+- ✅ **AG36** **The roadkeep-gui project skill in .claude names another repository, its RG prefix and commands this site does not have** — The project skill is written for this site: AG prefix, its typecheck, node --test and build gates, and run-commit.cmd staged by path.

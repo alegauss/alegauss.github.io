@@ -81,10 +81,3 @@ links are derived from the guide data, so a guide edit cannot leave a stale back
 A guide page publishes TechArticle data with its title, description, review date and
 author, and HowTo data whose steps are the guide's numbered sections, inline as
 Product.tsx publishes SoftwareApplication.
-
-### §AG36 A project skill for this site
-
-.claude/skills/roadkeep-gui-roadmap-docs/SKILL.md was copied from roadkeep-gui: it names
-the RG prefix, cd d:\Git\alegauss\roadkeep-gui, vitest, oxlint and tsc -b. This
-repository uses AG, node --test and no lint. Its general rules (stage by path, no
-attribution, no push) are worth keeping in a skill written for this site.
