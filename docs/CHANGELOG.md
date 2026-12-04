@@ -12,6 +12,7 @@
 - ✅ **AG15** **Nothing on the hub says the author of every product is one person who also builds Viglet and Cursarei** — The home page carries a Person with the author's six profiles, Viglet and Japode in its JSON-LD, every product author points at it by @id, and About and index.md name Viglet and Cursarei.
 - ✅ **AG34** **The catalogue still names PPortal, whose site path, repository and ledger moved when the product became Transmiti** — The catalogue names Transmiti, and its page, banner, logo, site, docs and changelog follow alegauss/transmiti and alegauss.com/transmiti/.
 - ✅ **AG43** **urdido has a site and docs at alegauss.com/urdido but no entry in the catalogue** — urdido is in the catalogue: product page, card in Agent Development Tools, changelog from its ledger, and the Build stage of the getting-started guide.
+- ✅ **AG44** **The deploy fails reading urdido's roadkeep.toml: the pinned roadkeep predates its projects key** — The deploy pins roadkeep v0.2.618, which reads every product's roadkeep.toml, urdido's projects key included.
 
 ## Block B — Proof from the projects' own records
 
