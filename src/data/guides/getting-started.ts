@@ -63,6 +63,7 @@ export const GETTING_STARTED: Guide = {
                 { id: "freeharbor", role: "Runs the containers a project's services need, and answers the agent's questions about them." },
                 { id: "aduzi", role: "Opens SSH sessions, SFTP and port forwards to the machines the code runs on." },
                 { id: "polyweave", role: "Makes 3D assets from a declaration of what each must satisfy, checking every render." },
+                { id: "urdido", role: "Builds the product's narrated video from a declaration, and rebuilds it when the product changes." },
               ],
             },
             {
