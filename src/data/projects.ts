@@ -382,7 +382,8 @@ export const PROJECTS: Project[] = [
     licence: "Apache-2.0",
     platform: "Python ≥3.12, ffmpeg on the PATH",
     install: [
-      { label: "From source", command: "git clone https://github.com/alegauss/urdido.git\ncd urdido\npip install -e .\nurdido --version" },
+      { label: "pip", command: "pip install urdido\nurdido --version" },
+      { label: "With extras", command: "pip install \"urdido[cards,narration,shorts]\"" },
     ],
     docs: "urdido/docs/",
     source: { repo: "urdido", ref: "HEAD" },
