@@ -14,6 +14,7 @@
 - ✅ **AG43** **urdido has a site and docs at alegauss.com/urdido but no entry in the catalogue** — urdido is in the catalogue: product page, card in Agent Development Tools, changelog from its ledger, and the Build stage of the getting-started guide.
 - ✅ **AG44** **The deploy fails reading urdido's roadkeep.toml: the pinned roadkeep predates its projects key** — The deploy pins roadkeep v0.2.618, which reads every product's roadkeep.toml, urdido's projects key included.
 - ✅ **AG45** **urdido is listed as in development and installed from source, though 0.1.0 is on PyPI** — urdido is listed as available, installed with pip install urdido from PyPI, its status citing the README that documents it.
+- ✅ **AG46** **The hub names Cursarei but not Jogarei, skillgist or Viglet Games, so nothing ties those sites to the author** — About and index.md list Jogarei, Cursarei, skillgist and Viglet Games from one list in site.ts, and the home JSON-LD publishes each as a WebSite whose creator is the author's Person.
 
 ## Block B — Proof from the projects' own records
 

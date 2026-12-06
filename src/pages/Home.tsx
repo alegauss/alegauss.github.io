@@ -16,24 +16,7 @@ import { HomeShowcase } from "../components/HomeShowcase.tsx"
 import { guidePath } from "../data/guide.ts"
 import { GETTING_STARTED } from "../data/guides/getting-started.ts"
 
-/** schema.org for the author (AG15): the Person every product page's `author` points at by @id. */
-export function personJsonLd() {
-  const { viglet, japode } = SITE.orgs
-  return {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "@id": `${SITE.origin}/#person`,
-    name: SITE.author,
-    alternateName: ["alegauss", "Alê Oliveira"],
-    url: `${SITE.origin}/`,
-    nationality: { "@type": "Country", name: "Brazil" },
-    jobTitle: "Software developer",
-    worksFor: { "@type": "Organization", name: viglet.name, url: viglet.url, sameAs: [viglet.github] },
-    affiliation: [{ "@type": "Organization", name: japode.name, url: japode.url, sameAs: [japode.github] }],
-    sameAs: SITE.profiles,
-    knowsAbout: ["Enterprise search", "Content management systems", "Claude Code", "Coding agents", "Windows desktop apps"],
-  }
-}
+import { personJsonLd } from "../data/person.ts"
 
 export const homeUpdates = () => shipsOf().filter((ship, index, all) => all.findIndex((other) => other.project.id === ship.project.id) === index).slice(0, 3)
 
@@ -192,16 +175,22 @@ export function Home() {
             <a className="font-semibold text-foreground underline-offset-2 hover:underline" href={SITE.orgs.viglet.url}>
               Viglet
             </a>
-            , open-source enterprise search and content tools (Viglet Turing, Viglet Shio and Viglet Dumont),{" "}
-            <a className="font-semibold text-foreground underline-offset-2 hover:underline" href="https://cursarei.com.br/">
-              Cursarei
-            </a>
-            , an independent directory of Brazilian courses, and the{" "}
+            , open-source enterprise search and content tools (Viglet Turing, Viglet Shio and Viglet Dumont), and the{" "}
             <a className="font-semibold text-foreground underline-offset-2 hover:underline" href={SITE.orgs.japode.url}>
               Japode
             </a>{" "}
-            apps.
+            apps. His other sites:
           </p>
+          <ul className="m-0 mb-6 grid list-disc gap-2 pl-5 leading-relaxed text-muted-foreground">
+            {SITE.works.map((w) => (
+              <li key={w.url}>
+                <a className="font-semibold text-foreground underline-offset-2 hover:underline" href={w.url}>
+                  {w.name}
+                </a>
+                : {w.about}.
+              </li>
+            ))}
+          </ul>
           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] gap-4">
             {[
               ["One job each", "No dashboards, no accounts, no background services you didn't ask for. A tool should do the one thing its name promises."],

@@ -19,7 +19,7 @@ export const SITE = {
   author: "Alexandre Oliveira",
   /**
    * The author's other profiles, in the home page's Person `sameAs` (AG15): what tells a search
-   * engine that every "alegauss" is the one person who also builds Viglet and Cursarei.
+   * engine that every "alegauss" is the one person who also builds Viglet, Cursarei and Jogarei.
    */
   profiles: [
     "https://github.com/alegauss",
@@ -35,6 +35,16 @@ export const SITE = {
     viglet: { name: "Viglet", url: "https://www.viglet.org", github: "https://github.com/openviglet" },
     japode: { name: "Japode", url: "https://japode.com", github: "https://github.com/Japode" },
   },
+  /**
+   * The sites the author builds outside this catalogue (AG46): listed in About and index.md,
+   * and published as WebSite nodes whose creator is the home page's Person.
+   */
+  works: [
+    { name: "Jogarei", url: "https://jogarei.com.br/", about: "a catalogue of games made in Brazil, with where to play each one, what it costs and who made it" },
+    { name: "Cursarei", url: "https://cursarei.com.br/", about: "an independent directory of Brazilian courses" },
+    { name: "skillgist", url: "https://skillgist.com/", about: "publish a Claude Code skill and share it as one install command" },
+    { name: "Viglet Games", url: "https://games.viglet.com/", about: "browser games, Cottony and Spinhold among them" },
+  ],
   /** GA4 measurement id, loaded only after the visitor allows it (AG1). */
   analytics: "G-6HG45Q9BHP",
   /** The theme choice is stored under this key, as every product site names its own. */

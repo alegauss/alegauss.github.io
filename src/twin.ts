@@ -130,7 +130,11 @@ function body(path: string): string {
       "",
       "## About",
       "",
-      `Every product here is made by Alexandre Oliveira (alegauss), a software developer in Brazil. He also builds ${link(SITE.orgs.viglet.name, SITE.orgs.viglet.url)}, open-source enterprise search and content tools (Viglet Turing, Viglet Shio and Viglet Dumont), ${link("Cursarei", "https://cursarei.com.br/")}, an independent directory of Brazilian courses, and the ${link(SITE.orgs.japode.name, SITE.orgs.japode.url)} apps. Elsewhere: ${SITE.profiles.join(", ")}.`,
+      `Every product here is made by Alexandre Oliveira (alegauss), a software developer in Brazil. He also builds ${link(SITE.orgs.viglet.name, SITE.orgs.viglet.url)}, open-source enterprise search and content tools (Viglet Turing, Viglet Shio and Viglet Dumont), and the ${link(SITE.orgs.japode.name, SITE.orgs.japode.url)} apps. His other sites:`,
+      "",
+      ...SITE.works.map((w) => `- ${link(w.name, w.url)}: ${w.about}.`),
+      "",
+      `Elsewhere: ${SITE.profiles.join(", ")}.`,
     ].join("\n")
   }
   const line = LINES.find((l) => linePath(l.id) === path)
